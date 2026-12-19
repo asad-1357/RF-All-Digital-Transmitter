@@ -16,7 +16,7 @@ the design precomputes one-bit RF sequences for quantized I/Q input
 combinations and stores them in a LUT. At run time, the quantized I/Q
 values select the corresponding sequence.
 
-The current work is a **MATLAB behavioural/software implementation**. It
+The current work is a MATLAB behavioural/software implementation. It
 is not yet an FPGA implementation or a complete reproduction of the
 paper's laboratory measurements.
 
@@ -90,9 +90,7 @@ error states represent the two delays.
   `plot_lut_entry.m`                  Visualizes an individual LUT
                                       sequence.
 
-  `PROJECT_PROGRESS.m`                Project notes/progress record;
-                                      documentation, not a simulation
-                                      script.
+
   -----------------------------------------------------------------------
 
 The MATLAB files should be kept together in one project folder and that
@@ -142,13 +140,13 @@ The recovered I/Q correlations indicate that the recovered components
 track the input symbols closely. The one-bit output is bounded by -1 and
 +1, and no NaN/Inf values were detected.
 
-**EVM qualification:** the current EVM is produced by a simplified
+EVM qualification: the current EVM is produced by a simplified
 MATLAB least-squares I/Q recovery model. It is a useful internal
 diagnostic, but it is not yet the same measurement chain or a directly
 comparable reproduction of the paper's measured EVM. Do not claim that
 the paper's EVM results have been reproduced.
 
-**Spectrum qualification:** the reported PSD values are measurements
+Spectrum qualification: the reported PSD values are measurements
 from the current finite-length MATLAB sequence and its current
 window/FFT setup. They are not a full RF spectrum-mask or
 adjacent-channel compliance test.
@@ -198,7 +196,7 @@ adjacent-channel compliance test.
                           in reported comparison  
   ---------------------------------------------------------------------------------
 
-**Important rate distinction:** the paper's `f_bb = 245.76 MHz` is the
+Important rate distinction: the paper's `f_bb = 245.76 MHz` is the
 rate at which 64-bit LUT words are supplied to the MGT/serializer. The
 paper separately reports modulated signal sample rates of 8.192, 24.576
 and 122.88 Msps for its measurement cases. The current MATLAB script
@@ -217,7 +215,7 @@ the lower half can be reconstructed from the upper half using mirrored
 I/Q addressing and output-bit inversion. The full and half-LUT readout
 test produced identical output sequences for the test cases.
 
-This is a **proof-of-concept validation at N=8**, not yet a demonstrated
+This is a proof-of-concept validation at N=8, not yet a demonstrated
 N=128 half-LUT hardware implementation. The next step is to repeat the
 symmetry and reconstruction tests with N=128 and verify the memory
 reduction in the actual LUT representation.
@@ -260,9 +258,8 @@ reduction in the actual LUT representation.
 -   Target an FPGA platform and validate the serial RF bitstream with
     suitable measurement equipment, if hardware access is available.
 
-## 8. Suggested GitHub repository structure
+## 8. GitHub repository structure
 
-``` text
 RF_All_Digital_Transmitter/
 ├── README.md
 ├── matlab/
@@ -281,10 +278,6 @@ RF_All_Digital_Transmitter/
 │   └── figures/
 └── presentation/
     └── project_progress.pptx
-```
-
-Only add files that actually exist in your MATLAB project. Add
-screenshots/plots from MATLAB to `results/figures/` when available.
 
 ## 9. How to run
 
@@ -305,7 +298,7 @@ Regular Papers*, vol. 70, no. 8, pp. 3212--3222, Aug. 2023.
 
 ------------------------------------------------------------------------
 
-**Project status:** MATLAB behavioural implementation in progress. The
+Project status: MATLAB behavioural implementation in progress. The
 current N=128 / M=64 / 2.4 GHz / 16-QAM run is successful. Paper-level
 comparison, N sweep, 256-QAM, robust EVM/measurement matching, and FPGA
 implementation remain future work.
